@@ -304,3 +304,27 @@ function chrisn_shortcode_handler( $atts = array() ) {
 
 add_shortcode( 'christmas_snowflakes', 'chrisn_shortcode_handler' ); // primary
 add_shortcode( 'christmas_snow', 'chrisn_shortcode_handler' );      // backward compatibility
+
+/**
+ * Admin notice asking for review (polite & allowed)
+ */
+add_action( 'admin_notices', 'christmas_snowflakes_review_notice' );
+
+function christmas_snowflakes_review_notice() {
+    // Only show to admins
+    if ( ! current_user_can( 'install_plugins' ) ) {
+        return;
+    }
+
+    // Optional: show only on Plugins page
+    $screen = get_current_screen();
+    if ( isset( $screen->id ) && $screen->id !== 'plugins' ) {
+        return;
+    }
+
+    echo '<div class="notice notice-info is-dismissible">
+        <p>
+            If you enjoy <strong>Christmas Snowflakes</strong>, please consider leaving a review on WordPress.org ⭐⭐⭐⭐⭐
+        </p>
+    </div>';
+}
